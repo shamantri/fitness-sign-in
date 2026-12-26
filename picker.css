@@ -1,0 +1,13 @@
+.photos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.photos:empty { display: none; }
+.photos li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
+.photos li > div { display: grid; gap: 8px; min-width: 0; }
+.photos .thumb { width: 72px; height: 96px; object-fit: cover; border-radius: 8px; background: rgb(128 128 128 / .2); }
+.photos .pair { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+.photos select, .photos input { min-height: 44px; width: 100%; min-width: 0; padding: 0 8px; font: inherit; font-size: 16px; border: 1px solid GrayText;
+  border-radius: 10px; background: Field; color: FieldText; }
+.photos input { -webkit-appearance: none; appearance: none; }
+.photos .note { margin: 0; font-size: 14px; opacity: .8; }
+.photos .note:empty { display: none; }
+.photos .saved { opacity: .6; }
+.status { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
