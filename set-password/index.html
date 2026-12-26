@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Set your password</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>Set your Fitness password</h1>
+<form id="set" hidden>
+  <input id="user" type="text" autocomplete="username" hidden>
+  <label>New password<input id="password" type="password" autocomplete="new-password" minlength="12" required></label>
+  <p>Use at least 12 characters.</p>
+  <button class="main" type="submit">Save password</button>
+</form>
+<p id="status" role="status"></p>
+</main><script type="module" src="../set-password.js"></script></body></html>

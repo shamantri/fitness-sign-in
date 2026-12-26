@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Sign in to Fitness</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>Sign in to Fitness</h1>
+<form id="sign-in" hidden>
+  <label>Email<input id="email" type="email" autocomplete="username" required></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="main" type="submit">Sign in</button>
+</form>
+<div id="approve" class="stack" hidden>
+  <p><strong id="client"></strong> will be able to read and save your fitness data. Only yours.</p>
+  <button id="yes" class="main" type="button">Allow</button>
+  <button id="no" type="button">Cancel</button>
+</div>
+<p id="status" role="status"></p>
+</main><script type="module" src="../consent.js"></script></body></html>
