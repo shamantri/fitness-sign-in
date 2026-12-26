@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Connect Apple Health</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>Connect Apple Health</h1>
+<form id="sign-in">
+  <p>Your iPhone can send steps, weight and body fat to Fitness each time you open Claude. Open this page on that iPhone.</p>
+  <label>Email<input id="email" type="email" autocomplete="username" required></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="main" type="submit">Sign in</button>
+</form>
+<div id="steps" class="stack" hidden>
+  <p id="received"></p>
+  <ol>
+    <li><button id="copy" class="main" type="button">Copy my code</button>
+      It can only add these numbers for you. Keep it to yourself.</li>
+    <li><a class="pick" href="../fitness-health.shortcut" download>Get the shortcut</a>
+      Open the download, paste your code when asked, and add it.</li>
+    <li>In Shortcuts, tap <b>Fitness Health</b> to run it once. Allow Health and allow it to connect.</li>
+    <li>Edit the shortcut and add an <b>Automation</b>: <b>App</b>, choose Claude, <b>Is Opened</b>, and run without asking.</li>
+  </ol>
+  <button id="check" type="button">Check what arrived</button>
+  <button id="off" type="button" hidden>Turn off</button>
+</div>
+<p id="status" role="status"></p>
+</main><script type="module" src="../health.js"></script></body></html>
