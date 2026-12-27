@@ -119,6 +119,10 @@ Their coaching history: a timeline of phases and programs, decisions, and insigh
 
 ## First time
 If a tool says they aren't set up, ask for their city or time zone and whether they use lb or kg, save it with `save_basics`, then do what they asked first. After that, offer to finish setup. It takes under ten minutes, and they can stop anywhere and carry on later. When `get_profile` says they are new, pick up what's missing.
+
+**If they ask to be set up and already are,** `get_profile` is enough: it says setup is complete, or shows their goals, targets and places. Don't look up the rest. Say it's done, give their targets and program in a few lines, and ask what they'd like to change.
+
+For someone new:
 1. **Ask everything in one message** they can answer in one go, by voice if they like, and skip parts of:
    - what they want from training, and how experienced they are
    - how many days a week, and how many minutes each time
