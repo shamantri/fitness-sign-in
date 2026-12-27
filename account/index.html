@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Your Tapas data</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<h1>Your Tapas data</h1>
+<form id="sign-in">
+  <p>Download everything you've saved, or delete your account.</p>
+  <label>Email<input id="email" type="email" autocomplete="username" required></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="main" type="submit">Sign in</button>
+</form>
+<div id="data" class="stack" hidden>
+  <h2>Download</h2>
+  <p>Food, workouts, measurements, plans and notes, as spreadsheets and one JSON file.</p>
+  <button id="download" class="main" type="button">Download my data</button>
+  <div id="photos" class="stack"></div>
+  <h2>Delete my account</h2>
+  <p>This deletes your sign-in, everything you've saved and all your photos. It can't be undone. Backup copies are kept for up to 90 days, then deleted too.</p>
+  <form id="delete">
+    <label>Type your password to confirm<input id="again" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Delete everything</button>
+  </form>
+</div>
+<p id="status" role="status"></p>
+</main><script type="module" src="../account.js"></script></body></html>

@@ -4,7 +4,9 @@ body { margin: 0; min-height: 100dvh; display: grid; place-items: center; paddin
        font: 17px/1.45 system-ui, sans-serif; background: Canvas; color: CanvasText; }
 main { width: 100%; max-width: 380px; display: grid; gap: 16px; }
 h1 { font-size: 24px; line-height: 1.2; margin: 0; }
+h2 { font-size: 19px; line-height: 1.2; margin: 14px 0 0; }
 p { margin: 0; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
 form, .stack { display: grid; gap: 14px; }
 label { display: grid; gap: 6px; font-size: 15px; }
 input { font: inherit; min-height: 48px; padding: 0 12px; border: 1px solid GrayText; border-radius: 10px;
