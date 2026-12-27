@@ -1,5 +1,9 @@
 {
   "name": "tapas",
-  "version": "0.1.1",
-  "description": "Log meals, workouts and daily numbers, and get coached, through the Tapas connector."
+  "version": "0.1.2",
+  "description": "Log meals, workouts and daily numbers, and get coached, through the Tapas connector.",
+  "displayName": "Tapas",
+  "author": {
+    "name": "Shalin Mantri"
+  }
 }

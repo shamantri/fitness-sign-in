@@ -1,6 +1,7 @@
 {
   "name": "tapas",
   "owner": { "name": "Tapas" },
+  "description": "Tapas, a personal fitness coach and logbook for Claude.",
   "plugins": [
     {
       "name": "tapas",
