@@ -1,26 +1,134 @@
-:root { color-scheme: light dark; }
+/* Tapas design values. DESIGN.md says what each one is for. Each color is light first, then dark, and follows color-scheme. */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#f8f9fc, #0c101b);
+  --raised: light-dark(#e8ebf4, #1c2233);
+  --ink: light-dark(#10152a, #eef1f8);
+  --ink-2: light-dark(#596176, #9aa3b8);
+  --rule: light-dark(#dbdee7, #262c3d);
+  --edge: light-dark(#7d859a, #67718a);
+  --line: light-dark(#2f55d4, #9db8ff);
+  --wash: light-dark(#e6eafa, #1b2132);
+  --go: light-dark(#1a2550, #dce6ff);
+  --on-go: light-dark(#ffffff, #0c101b);
+  --good: light-dark(#0a5f3e, #74dfb2);
+  --good-bg: light-dark(#dcf3e7, #12352b);
+  --off: light-dark(#96193a, #ffa3b8);
+  --off-bg: light-dark(#fbe2e8, #3d1d2b);
+
+  /* Size, then line height. rem, so a larger text setting in the browser works. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-chart: .8125rem/1rem var(--font);
+  --text-small: .9375rem/1.25rem var(--font);
+  --text-field: 1rem/1.25rem var(--font); /* any smaller and an iPhone zooms in when you tap the field */
+  --text-body: 1.0625rem/1.5rem var(--font);
+  --text-title: 1.375rem/1.75rem var(--font);
+  --text-figure: 1.5rem/1.75rem var(--font);
+  --text-number: 2.75rem/3rem var(--font);
+  --text-hero: 3.875rem/4rem var(--font);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 28px; --s7: 40px;
+
+  --r-tag: 10px; --r-control: 14px; --r-go: 18px; --r-card: 22px;
+  --tap: 44px; --tap-control: 48px; --tap-go: 56px;
+
+  --quick: 120ms; --move: 240ms; --ease: cubic-bezier(.2, .7, .3, 1);
+}
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --move: 0ms; } }
+/* What every card and web page shares. DESIGN.md says how each part should look and behave. */
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
-       font: 17px/1.45 system-ui, sans-serif; background: Canvas; color: CanvasText; }
-main { width: 100%; max-width: 380px; display: grid; gap: 16px; }
-h1 { font-size: 24px; line-height: 1.2; margin: 0; }
-h2 { font-size: 19px; line-height: 1.2; margin: 14px 0 0; }
-p { margin: 0; }
-ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
-form, .stack { display: grid; gap: 14px; }
-label { display: grid; gap: 6px; font-size: 15px; }
-input { font: inherit; min-height: 48px; padding: 0 12px; border: 1px solid GrayText; border-radius: 10px;
-        background: Field; color: FieldText; width: 100%; }
-button, .pick { font: inherit; font-weight: 600; min-height: 48px; border-radius: 10px; border: 1px solid GrayText;
-        background: ButtonFace; color: ButtonText; cursor: pointer; display: grid; place-items: center; }
-button.main { background: #14532d; border-color: #14532d; color: #fff; }
-button:disabled { opacity: .5; }
-:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
-.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
-.pick:focus-within { outline: 3px solid Highlight; outline-offset: 2px; }
-#status { min-height: 1.45em; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
-ol { margin: 0; padding-left: 1.4em; display: grid; gap: 18px; }
-ol button, ol .pick { width: 100%; margin-bottom: 6px; }
-ol > li > b:first-child { display: block; }
-a.pick { text-decoration: none; }
+body { margin: 0; background: transparent; color: var(--ink); font: var(--text-body); }
+main { display: grid; gap: var(--s4); padding: var(--s5) var(--s4); background: var(--ground); border: 1px solid var(--rule); border-radius: var(--r-card); overflow-wrap: anywhere; }
+h1 { margin: 0; font: 500 var(--text-title); letter-spacing: -.01em; }
+p { margin: 0; }
+button { min-height: var(--tap-control); width: 100%; border: 0; border-radius: var(--r-control); font: 500 var(--text-body); cursor: pointer;
+  display: grid; place-items: center; background: var(--raised); color: var(--ink); transition: transform var(--quick) var(--ease); }
+button:active { transform: scale(.985); }
+button:disabled { opacity: .5; }
+button.main { min-height: var(--tap-go); border-radius: var(--r-go); background: var(--go); color: var(--on-go); font-weight: 600; }
+input, select { min-height: var(--tap-control); width: 100%; min-width: 0; padding: 0 10px; border: 1px solid var(--edge); border-radius: var(--r-control);
+  background: var(--ground); color: var(--ink); font: var(--text-field); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+.ghost { min-height: var(--tap-go); border-radius: var(--r-go); background: var(--raised); }
+
+.status { font: var(--text-small); color: var(--ink-2); }
+.status:empty { display: none; }
+.status[data-state=error] { padding: var(--s3) var(--s4); border-radius: var(--r-control); background: var(--off-bg); color: var(--off); }
+.status[data-state=error]::before { content: "!" / ""; margin-right: var(--s2); font-weight: 700; }
+.status[data-state=saved]::before { content: "✓" / ""; margin-right: 6px; }
+
+small, .quiet { font: var(--text-small); color: var(--ink-2); }
+main { grid-template-columns: minmax(0, 1fr); }
+main:has(> .top) { padding-top: var(--s3); }
+/* In full screen the card is the whole page. Claude's message box covers the bottom, so the list ends above it. */
+[data-mode=fullscreen] main { min-height: 100dvh; align-content: start; border: 0; border-radius: 0; padding: calc(var(--s3) + var(--top, 0px)) calc(var(--s4) + var(--side, 0px)) calc(var(--s5) + var(--bottom, 0px)); }
+
+.top { display: flex; align-items: center; gap: var(--s3); min-height: var(--tap); }
+.top span { flex: 1; }
+.top button { width: auto; flex: none; min-height: var(--tap); padding: 0 var(--s3); font: 500 var(--text-small); }
+
+/* The main numbers. In a workout, the weight and the reps: the two to read from across the bench. */
+.figures { display: flex; justify-content: space-between; gap: var(--s4); }
+.figures > div { display: grid; align-content: start; min-width: min-content; }
+.figures b { font: 300 var(--text-hero); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.05em; }
+.figures i { font: 400 var(--text-body); letter-spacing: 0; color: var(--ink-2); margin-left: 6px; }
+.figures.tight { flex-wrap: wrap; }
+.figures.tight > div { flex: 1 1 0; }
+.figures.tight b { font: 400 var(--text-number); letter-spacing: -.03em; }
+
+/* A chart. plot() in dom.ts draws it. Gray is for comparing, blue is now. */
+.plot { position: relative; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.plot svg.today { stroke: var(--line); stroke-width: 2; }
+.plot span { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--ink-2); box-shadow: 0 0 0 2px var(--ground); }
+.plot span.today { width: 8px; height: 8px; margin: -4px; background: var(--line); }
+.plot path { fill: var(--wash); stroke: none; }
+.plot svg.plan { stroke-dasharray: 4 4; }
+.plot hr { position: absolute; left: 0; right: 0; margin: 0; border: 0; border-top: 1px solid var(--rule); }
+.bleed { margin: 0 calc(-1 * var(--s4)); }
+
+/* Rows: name, detail, number. The next step in a list is the filled one. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 4.25rem 3.75rem; place-items: center start; gap: var(--s3); width: 100%; min-height: 34px; padding: 5px 0; text-align: left; font: var(--text-body);
+  font-variant-numeric: tabular-nums; background: none; border-radius: 0; }
+button.row { min-height: var(--tap); }
+.row > :nth-child(2) { color: var(--ink-2); white-space: nowrap; }
+.row > :last-child { justify-self: end; text-align: right; }
+.row > small:last-child { grid-column: 2 / -1; }
+.rows li + li, .rows.after li { border-top: 1px solid var(--rule); }
+button.main.row { min-height: var(--tap-go); padding: var(--s2) var(--s4); border-radius: var(--r-go); background: var(--go); font: 600 var(--text-body); }
+button.main.row > *, button.main.row small { color: var(--on-go); }
+button.main.row small { font: 500 var(--text-small); display: block; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); align-content: start; }
+.label { display: flex; justify-content: space-between; }
+
+/* A change, with its sign. Plain unless there is a goal to compare with. */
+.tag { justify-self: end; padding: 2px var(--s2); border-radius: var(--r-tag); background: var(--raised); color: var(--ink); font: 500 var(--text-small); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag.good { background: var(--good-bg); color: var(--good); }
+.tag.off { background: var(--off-bg); color: var(--off); }
+/* The web pages. scripts/build.ts puts views/tokens.css and views/card.css before this. DESIGN.md says how each part should look. */
+body { min-height: 100dvh; display: grid; justify-items: center; align-items: start; background: var(--ground); }
+main { width: 100%; max-width: 412px; gap: var(--s5); padding: var(--s7) var(--s4); border: 0; border-radius: 0; }
+.mark { display: block; width: 56px; height: 56px; border-radius: 22%; border: 1px solid var(--rule); }
+form, .stack { display: grid; gap: var(--s4); }
+label { display: grid; gap: var(--s1); font: var(--text-small); }
+label.pick { font: 500 var(--text-body); }
+h2 { margin: var(--s4) 0 0; font: 600 var(--text-body); }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); font: var(--text-small); color: var(--ink-2); }
+form button.main { margin-top: var(--s1); }
+
+/* Steps in order. The number sits in its own column, so the text lines up. */
+ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol li { counter-increment: step; display: grid; grid-template-columns: var(--s6) minmax(0, 1fr); row-gap: var(--s2); padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+ol li::before { content: counter(step); font: 400 var(--text-title); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+ol li > * { grid-column: 2; }
+ol li > :first-child { grid-row: 1; }
+ol li:last-child { border-bottom: 1px solid var(--rule); }
+a.button { text-decoration: none; min-height: var(--tap-control); border-radius: var(--r-control); font: 500 var(--text-body); display: grid; place-items: center;
+  background: var(--raised); color: var(--ink); transition: transform var(--quick) var(--ease); }
+a.button:active { transform: scale(.985); }
+a.button.main { min-height: var(--tap-go); border-radius: var(--r-go); background: var(--go); color: var(--on-go); font-weight: 600; }
+
+@media (min-height: 700px) and (min-width: 620px) { main { padding-top: 14vh; } }

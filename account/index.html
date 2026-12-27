@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
-<title>Your Tapas data</title><link rel="stylesheet" href="../style.css"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Your Tapas data</title><link rel="icon" href="../tapas-small.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../style.css"></head>
 <body><main>
+<picture><source srcset="../tapas-light.svg" media="(prefers-color-scheme: light)"><img class="mark" src="../tapas.svg" alt=""></picture>
 <h1>Your Tapas data</h1>
 <form id="sign-in">
   <p>Download everything you've saved, or delete your account.</p>
@@ -24,5 +26,5 @@
     <button type="submit">Delete everything</button>
   </form>
 </div>
-<p id="status" role="status"></p>
+<p id="status" class="status" role="status"></p>
 </main><script type="module" src="../account.js"></script></body></html>

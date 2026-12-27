@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
-<title>Connect Apple Health</title><link rel="stylesheet" href="../style.css"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://bisqfukyerdggojedfez.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Connect Apple Health</title><link rel="icon" href="../tapas-small.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon-health.png"><link rel="stylesheet" href="../style.css"></head>
 <body><main>
+<img class="mark" src="../tapas-health.svg" alt="">
 <h1>Connect Apple Health</h1>
 <form id="sign-in">
   <p>Your iPhone can send steps, weight and body fat to Tapas each time you open Claude. It takes about five minutes to set up, once. Open this page on that iPhone.</p>
@@ -12,23 +14,23 @@
   <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
   <button class="main" type="submit">Sign in</button>
 </form>
+<p id="status" class="status" role="status"></p>
 <div id="steps" class="stack" hidden>
   <p id="received"></p>
   <ol>
-    <li><b>Change one iPhone setting</b>
-      In Settings, go to <b>Apps</b>, <b>Shortcuts</b>, <b>Advanced</b> and turn on <b>Allow Sharing Large Amounts of Data</b>. An iPhone saves steps as hundreds of small readings a day, and blocks that many without it. It applies to all your shortcuts.</li>
+    <li><p><b>Change one iPhone setting</b></p>
+      <p>In Settings, go to <b>Apps</b>, <b>Shortcuts</b>, <b>Advanced</b> and turn on <b>Allow Sharing Large Amounts of Data</b>. An iPhone saves steps as hundreds of small readings a day, and blocks that many without it. It applies to all your shortcuts.</p></li>
     <li><button id="copy" class="main" type="button">Copy my code</button>
-      It can only add these numbers for you. Keep it to yourself.</li>
-    <li><a class="pick" href="../Tapas%20Health.shortcut" download="Tapas Health.shortcut">Get the shortcut</a>
-      Open the download, paste your code when asked, and add it.</li>
-    <li><b>Tap it once in Shortcuts</b>
-      It isn't an app, so nothing opens. Your iPhone asks for permission about six times, one after another: to read steps, weight and body fat, and to send each one. Choose <b>Always Allow</b> when it's offered. Then come back here to see what arrived.</li>
-    <li><b>Make it run by itself</b>
-      In Shortcuts, <b>touch and hold</b> Tapas Health and tap <b>Edit</b>. A tap would only run it again. Tap <b>Automation</b>, then <b>App</b>, choose Claude and keep <b>Is Opened</b>. If there's a switch to ask or confirm before running, turn it off.</li>
+      <p>It can only add these numbers for you. Keep it to yourself.</p></li>
+    <li><a id="get" class="button" href="../Tapas%20Health.shortcut" download="Tapas Health.shortcut">Get the shortcut</a>
+      <p>Open the download, paste your code when asked, and add it.</p></li>
+    <li><p><b>Tap it once in Shortcuts</b></p>
+      <p>It isn't an app, so nothing opens. Your iPhone asks for permission about six times, one after another: to read steps, weight and body fat, and to send each one. Choose <b>Always Allow</b> when it's offered. Then come back here to see what arrived.</p></li>
+    <li><p><b>Make it run by itself</b></p>
+      <p>In Shortcuts, <b>touch and hold</b> Tapas Health and tap <b>Edit</b>. A tap would only run it again. Tap <b>Automation</b>, then <b>App</b>, choose Claude and keep <b>Is Opened</b>. If there's a switch to ask or confirm before running, turn it off.</p></li>
   </ol>
-  <p>For older numbers, tell Claude on this iPhone: "Import my Apple Health history into Tapas."</p>
+  <p class="quiet">For older numbers, tell Claude on this iPhone: "Import my Apple Health history into Tapas."</p>
   <button id="check" type="button">Check what arrived</button>
   <button id="off" type="button" hidden>Turn off</button>
 </div>
-<p id="status" role="status"></p>
 </main><script type="module" src="../health.js"></script></body></html>

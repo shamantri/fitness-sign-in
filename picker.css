@@ -1,13 +1,24 @@
-.photos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+/* Choosing and checking photos, in the card and on the upload page. Comes after card.css. */
+.pick { min-height: var(--tap-control); width: 100%; border-radius: var(--r-control); font: 500 var(--text-body); cursor: pointer;
+  display: grid; place-items: center; background: var(--raised); color: var(--ink); transition: transform var(--quick) var(--ease); }
+.pick:active { transform: scale(.985); }
+.pick:focus-within { outline: 2px solid var(--line); outline-offset: 2px; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+/* The one next step while there are no photos. After that it's the save button. */
+.pick:has(+ .photos:empty) { min-height: var(--tap-go); border-radius: var(--r-go); background: var(--go); color: var(--on-go); font-weight: 600; }
+
+.photos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
 .photos:empty { display: none; }
-.photos li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
-.photos li > div { display: grid; gap: 8px; min-width: 0; }
-.photos .thumb { width: 72px; height: 96px; object-fit: cover; border-radius: 8px; background: rgb(128 128 128 / .2); }
-.photos .pair { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
-.photos select, .photos input { min-height: 44px; width: 100%; min-width: 0; padding: 0 8px; font: inherit; font-size: 16px; border: 1px solid GrayText;
-  border-radius: 10px; background: Field; color: FieldText; }
+.photos li { display: grid; grid-template-columns: 72px 1fr; gap: var(--s3); align-items: start; }
+.photos li > div { display: grid; gap: var(--s2); min-width: 0; }
+.photos .thumb { width: 72px; height: 96px; object-fit: cover; border-radius: var(--r-tag); background: var(--raised); }
+.photos .pair { display: grid; gap: var(--s2); }
+.photos select, .photos input { min-height: var(--tap); }
 .photos input { -webkit-appearance: none; appearance: none; }
-.photos .note { margin: 0; font-size: 14px; opacity: .8; }
+.photos .note { margin: 0; font: var(--text-small); color: var(--ink-2); }
 .photos .note:empty { display: none; }
-.photos .saved { opacity: .6; }
-.status { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.photos .note[data-state=saved] { color: var(--good); }
+.photos .note[data-state=error] { color: var(--off); }
+.photos .note[data-state=error]::before { content: "!" / ""; margin-right: var(--s2); font-weight: 700; }
+.photos .note[data-state=saved]::before { content: "✓" / ""; margin-right: 6px; }
+.photos .saved select, .photos .saved input { min-height: var(--s6); border: 0; padding: 0; appearance: none; text-align: left; background: none; color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
