@@ -7,7 +7,7 @@
 <body><main>
 <h1>Connect Apple Health</h1>
 <form id="sign-in">
-  <p>Your iPhone can send steps, weight and body fat to Tapas each time you open Claude. Open this page on that iPhone.</p>
+  <p>Your iPhone can send steps, weight and body fat to Tapas each time you open Claude. It takes about five minutes to set up, once. Open this page on that iPhone.</p>
   <label>Email<input id="email" type="email" autocomplete="username" required></label>
   <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
   <button class="main" type="submit">Sign in</button>
@@ -15,12 +15,16 @@
 <div id="steps" class="stack" hidden>
   <p id="received"></p>
   <ol>
+    <li><b>Change one iPhone setting</b>
+      In Settings, go to <b>Apps</b>, <b>Shortcuts</b>, <b>Advanced</b> and turn on <b>Allow Sharing Large Amounts of Data</b>. An iPhone saves steps as hundreds of small readings a day, and blocks that many without it. It applies to all your shortcuts.</li>
     <li><button id="copy" class="main" type="button">Copy my code</button>
       It can only add these numbers for you. Keep it to yourself.</li>
-    <li><a class="pick" href="../tapas-health.shortcut" download>Get the shortcut</a>
+    <li><a class="pick" href="../Tapas%20Health.shortcut" download="Tapas Health.shortcut">Get the shortcut</a>
       Open the download, paste your code when asked, and add it.</li>
-    <li>In Shortcuts, tap <b>Tapas Health</b> to run it once. Allow Health and allow it to connect.</li>
-    <li>Edit the shortcut and add an <b>Automation</b>: <b>App</b>, choose Claude, <b>Is Opened</b>, and run without asking.</li>
+    <li><b>Tap it once in Shortcuts</b>
+      It isn't an app, so nothing opens. Your iPhone asks for permission about six times, one after another: to read steps, weight and body fat, and to send each one. Choose <b>Always Allow</b> when it's offered. Then come back here to see what arrived.</li>
+    <li><b>Make it run by itself</b>
+      In Shortcuts, <b>touch and hold</b> Tapas Health and tap <b>Edit</b>. A tap would only run it again. Tap <b>Automation</b>, then <b>App</b>, choose Claude and keep <b>Is Opened</b>. If there's a switch to ask or confirm before running, turn it off.</li>
   </ol>
   <p>For older numbers, tell Claude on this iPhone: "Import my Apple Health history into Tapas."</p>
   <button id="check" type="button">Check what arrived</button>
