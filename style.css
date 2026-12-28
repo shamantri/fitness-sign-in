@@ -77,6 +77,10 @@ main:has(> .top) { padding-top: var(--s3); }
 .figures.tight { flex-wrap: wrap; }
 .figures.tight > div { flex: 1 1 0; }
 .figures.tight b { font: 400 var(--text-number); letter-spacing: -.03em; }
+/* Up to three smaller numbers side by side, such as protein, carbs and fat. */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+.trio div { display: grid; align-content: start; }
+.trio b { font: 400 var(--text-figure); font-variant-numeric: tabular-nums; }
 
 /* A chart. plot() in dom.ts draws it. Gray is for comparing, blue is now. */
 .plot { position: relative; }
@@ -88,6 +92,12 @@ main:has(> .top) { padding-top: var(--s3); }
 .plot svg.plan { stroke-dasharray: 4 4; }
 .plot hr { position: absolute; left: 0; right: 0; margin: 0; border: 0; border-top: 1px solid var(--rule); }
 .bleed { margin: 0 calc(-1 * var(--s4)); }
+/* Each set in its own column, with the line above the numbers it draws. setTable() in sets.ts makes it. */
+.sets { display: grid; grid-template-columns: 5.5rem repeat(var(--n), 1fr); row-gap: 2px; font: var(--text-body); font-variant-numeric: tabular-nums; }
+.sets > span { text-align: center; }
+.sets > small { align-self: center; }
+.sets .today { color: var(--ink); font-weight: 500; }
+.sets .plot { grid-column: 2 / -1; height: 32px; margin: 6px 0; }
 
 /* Rows: name, detail, number. The next step in a list is the filled one. */
 .rows { list-style: none; margin: 0; padding: 0; }
