@@ -16,6 +16,10 @@
   --good-bg: light-dark(#dcf3e7, #12352b);
   --off: light-dark(#96193a, #ffa3b8);
   --off-bg: light-dark(#fbe2e8, #3d1d2b);
+  /* The logo's color, for the logo and a personal record, and nothing else. */
+  --ember: light-dark(#c8410b, #ff9a5a);
+  --ember-bg: light-dark(#fff2ea, #33190f);
+  --ember-wash: light-dark(#fbdccb, #55291a);
 
   /* Size, then line height. rem, so a larger text setting in the browser works. */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -33,9 +37,9 @@
   --r-tag: 10px; --r-control: 14px; --r-go: 18px; --r-card: 22px;
   --tap: 44px; --tap-control: 48px; --tap-go: 56px;
 
-  --quick: 120ms; --move: 240ms; --ease: cubic-bezier(.2, .7, .3, 1);
+  --quick: 120ms; --move: 240ms; --moment: 900ms; --ease: cubic-bezier(.2, .7, .3, 1);
 }
-@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --move: 0ms; } }
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0ms; --move: 0ms; --moment: 0ms; } }
 /* What every card and web page shares. DESIGN.md says how each part should look and behave. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
